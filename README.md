@@ -1,53 +1,44 @@
 # Fan Arena
 
-Fan Arena is a competitive entertainment web platform: discover short skill-based challenges, compete with friends, and build a persistent player profile.
+Fan Arena is a competitive entertainment web platform: discover short skill-based challenges, compete with friends, and build a persistent player identity.
 
-## Product modules
-- Discover challenges with category filtering and daily content
+## Test build
+
+The current test package is available at:
+
+**[Download Fan Arena v1.0.4 GitHub test build](releases/Fan_Arena_v1.0.4_GitHub_Test_Build.zip)**
+
+Download the ZIP file, extract it, and open the inner `fan-arena-mvp` folder in VS Code. Follow `START_HERE.md` for Windows setup.
+
+## Included product modules
+
+- Discover challenges, category filters and daily content
 - Account registration and login
-- Timed, skill-based challenge gameplay
+- Timed skill-based challenge gameplay
 - Server-validated scores and one-use attempt sessions
 - XP, levels, achievements and category skill ratings
-- Overall and category leaderboards
-- Player profile and attempt history
+- Leaderboards, player profile and attempt history
 - Friend battles with invite codes, opponent attempts and result history
-- Admin challenge creation and publish/unpublish controls
-- Gaming-first dark UI with interaction animations and synthesized sound effects
+- Admin challenge creation and publishing controls
+- Gaming-first UI with CSS animation, synthesized sound effects and a sound toggle
 
 ## Architecture
+
 - Frontend: Next.js, React, TypeScript
 - Backend: FastAPI, SQLAlchemy
 - Local database: SQLite
 - Production database: PostgreSQL
-- Deployment target: Render
+- Deployment configuration: Render
 
-## Local development
-See [START_HERE.md](START_HERE.md) and [README_DEPLOYMENT.md](README_DEPLOYMENT.md).
+## Verification status
 
-### Backend
-```powershell
-cd backend
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
-uvicorn main:app --reload --port 8000
-```
+- Backend test suite: 18 tests passed in the local project workspace.
+- Frontend production build: not yet verified.
+- Full browser/mobile end-to-end QA: pending.
+- Live PostgreSQL migration test: pending.
 
-### Frontend (second terminal)
-```powershell
-cd frontend
-npm install
-npm run dev
-```
+This is a test build, not a production-certified release. Do not deploy until the frontend build and end-to-end checks pass.
 
-Frontend: http://localhost:3000  
-Backend API docs: http://localhost:8000/docs
+## Secrets and configuration
 
-## Environment and secrets
-- Copy `backend/.env.example` to `backend/.env` and set local values.
-- Copy `frontend/.env.example` to `frontend/.env.local`.
-- Never commit real credentials, JWT secrets, production database URLs, or user databases.
-- Production must have a unique `SECRET_KEY`, a production database URL, and explicit CORS origins.
-
-## Release status
-This repository is the source-control destination for the Fan Arena release candidate. A successful backend test run does not prove the frontend production build or full browser/device QA. Those must be verified before production deployment.
+Use the provided `.env.example` files as templates. Never commit real passwords, production JWT secrets, database credentials, personal data, or local database files.
