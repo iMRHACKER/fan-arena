@@ -59,7 +59,18 @@ jobs:
           test -f build/fan-arena-mvp/frontend/app/page.tsx
           test -f build/fan-arena-mvp/frontend/app/globals.css
 
-          base64 --decode ui-upgrade/fan-arena-ui-upgrade.patch.gz.b64 | gzip -dc > /tmp/fan-arena-ui-upgrade.patch
+          cat \
+            ui-upgrade/patch-parts/00 \
+            ui-upgrade/patch-parts/01 \
+            ui-upgrade/patch-parts/02 \
+            ui-upgrade/patch-parts/03 \
+            ui-upgrade/patch-parts/04 \
+            ui-upgrade/patch-parts/05 \
+            > /tmp/fan-arena-ui-upgrade.patch.gz.b64
+          test "$(wc -c < /tmp/fan-arena-ui-upgrade.patch.gz.b64)" -eq 20408
+          base64 --decode /tmp/fan-arena-ui-upgrade.patch.gz.b64 > /tmp/fan-arena-ui-upgrade.patch.gz
+          gzip -t /tmp/fan-arena-ui-upgrade.patch.gz
+          gzip -dc /tmp/fan-arena-ui-upgrade.patch.gz > /tmp/fan-arena-ui-upgrade.patch
           (cd build/fan-arena-mvp && patch --batch --forward --fuzz=0 -p1 < /tmp/fan-arena-ui-upgrade.patch)
 
           grep -q "function startAmbient" build/fan-arena-mvp/frontend/app/page.tsx
