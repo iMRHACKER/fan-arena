@@ -1,0 +1,1 @@
+Trigger the workflow that publishes the final v1.1 page.tsx and globals.css into Fan_Arena_v1.1_Replacement_Files/frontend/app/.
