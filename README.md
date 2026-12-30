@@ -41,3 +41,13 @@ This is a test build, not a production-certified release. Do not deploy until th
 ## Secrets and configuration
 
 Use the provided `.env.example` files as templates. Never commit real passwords, production JWT secrets, database credentials, personal data, or local database files.
+
+
+## Fan Arena v1.1 — direct replacement files
+
+You can open the two updated source files directly here (no patch decoding or ZIP extraction needed):
+
+- [Updated page.tsx](Fan_Arena_v1.1_Replacement_Files/frontend/app/page.tsx)
+- [Updated globals.css](Fan_Arena_v1.1_Replacement_Files/frontend/app/globals.css)
+
+Replace the matching files at `frontend/app/page.tsx` and `frontend/app/globals.css` in your local project.
