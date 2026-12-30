@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   assemble:
@@ -84,6 +84,23 @@ jobs:
           (cd build/fan-arena-mvp && zip -q -r ../../Fan_Arena_v1.1_Replacement_Files.zip frontend/app/page.tsx frontend/app/globals.css)
           unzip -t Fan_Arena_v1.1_Immersive_UI_Full_Project.zip
           unzip -t Fan_Arena_v1.1_Replacement_Files.zip
+
+      - name: Publish the two usable source files directly in the repository
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p Fan_Arena_v1.1_Replacement_Files/frontend/app
+          cp build/fan-arena-mvp/frontend/app/page.tsx Fan_Arena_v1.1_Replacement_Files/frontend/app/page.tsx
+          cp build/fan-arena-mvp/frontend/app/globals.css Fan_Arena_v1.1_Replacement_Files/frontend/app/globals.css
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Fan_Arena_v1.1_Replacement_Files/frontend/app/page.tsx Fan_Arena_v1.1_Replacement_Files/frontend/app/globals.css
+          if git diff --cached --quiet; then
+            echo "Replacement files are already current."
+          else
+            git commit -m "Publish Fan Arena v1.1 replacement source files"
+            git push origin HEAD:main
+          fi
 
       - uses: actions/upload-artifact@v4
         with:
