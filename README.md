@@ -4,7 +4,7 @@ Fan Arena is a competitive entertainment web platform: discover short skill-base
 
 ## Download the test build
 
-Open the [latest successful GitHub Actions run](https://github.com/iMRHACKER/fan-arena/actions/runs/52707924489), then download the **Fan-Arena-v1.0.4-Test-Build** artifact from the Artifacts section.
+Open the [Fan Arena v1.1 UI and sound upgrade build](https://github.com/iMRHACKER/fan-arena/actions/runs/52717174857), then download the **Fan-Arena-v1.1-Immersive-UI-and-Sound** artifact from the Artifacts section. Inside it, use `Fan_Arena_v1.1_Replacement_Files.zip` to replace only the two frontend files, or `Fan_Arena_v1.1_Immersive_UI_Full_Project.zip` for the complete updated project.
 
 Extract the ZIP and open the inner `fan-arena-mvp` folder in VS Code. Follow `START_HERE.md` for Windows setup.
 
