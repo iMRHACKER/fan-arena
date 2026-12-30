@@ -2,13 +2,11 @@
 
 Fan Arena is a competitive entertainment web platform: discover short skill-based challenges, compete with friends, and build a persistent player identity.
 
-## Test build
+## Download the test build
 
-The current test package is available at:
+Open the [latest successful GitHub Actions run](https://github.com/iMRHACKER/fan-arena/actions/runs/52707924489), then download the **Fan-Arena-v1.0.4-Test-Build** artifact from the Artifacts section.
 
-**[Download Fan Arena v1.0.4 GitHub test build](releases/Fan_Arena_v1.0.4_GitHub_Test_Build.zip)**
-
-Download the ZIP file, extract it, and open the inner `fan-arena-mvp` folder in VS Code. Follow `START_HERE.md` for Windows setup.
+Extract the ZIP and open the inner `fan-arena-mvp` folder in VS Code. Follow `START_HERE.md` for Windows setup.
 
 ## Included product modules
 
@@ -20,7 +18,7 @@ Download the ZIP file, extract it, and open the inner `fan-arena-mvp` folder in 
 - Leaderboards, player profile and attempt history
 - Friend battles with invite codes, opponent attempts and result history
 - Admin challenge creation and publishing controls
-- Gaming-first UI with CSS animation, synthesized sound effects and a sound toggle
+- Gaming-first UI with CSS animations and synthesized sound effects with a sound toggle
 
 ## Architecture
 
@@ -32,6 +30,7 @@ Download the ZIP file, extract it, and open the inner `fan-arena-mvp` folder in 
 
 ## Verification status
 
+- Release ZIP assembly: passed on GitHub Actions; exact byte count verified and ZIP integrity test passed.
 - Backend test suite: 18 tests passed in the local project workspace.
 - Frontend production build: not yet verified.
 - Full browser/mobile end-to-end QA: pending.
