@@ -1,10 +1,11 @@
-name: Assemble Fan Arena test build
+name: Build Fan Arena v1.1 UI and sound upgrade
 
 on:
   push:
     branches: [main]
     paths:
       - "release_parts/**"
+      - "ui-upgrade/**"
       - ".github/workflows/assemble-release.yml"
   workflow_dispatch:
 
@@ -16,9 +17,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Assemble and verify ZIP
+
+      - name: Reconstruct and verify the current project archive
         shell: bash
         run: |
+          set -euo pipefail
           cat \
             release_parts/p00_00 \
             release_parts/p00_01_00 \
@@ -47,8 +50,34 @@ jobs:
           test "$(wc -c < Fan_Arena_v1.0.4_GitHub_Test_Build.zip)" -eq 57362
           unzip -t Fan_Arena_v1.0.4_GitHub_Test_Build.zip
 
+      - name: Apply immersive interface and sound update
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          unzip -q Fan_Arena_v1.0.4_GitHub_Test_Build.zip -d build
+          test -f build/fan-arena-mvp/frontend/app/page.tsx
+          test -f build/fan-arena-mvp/frontend/app/globals.css
+
+          base64 --decode ui-upgrade/fan-arena-ui-upgrade.patch.gz.b64 | gzip -dc > /tmp/fan-arena-ui-upgrade.patch
+          (cd build/fan-arena-mvp && patch --batch --forward --fuzz=0 -p1 < /tmp/fan-arena-ui-upgrade.patch)
+
+          grep -q "function startAmbient" build/fan-arena-mvp/frontend/app/page.tsx
+          grep -q "arenaAtmosphere" build/fan-arena-mvp/frontend/app/globals.css
+
+      - name: Package updated project and replacement files
+        shell: bash
+        run: |
+          set -euo pipefail
+          (cd build && zip -qr ../Fan_Arena_v1.1_Immersive_UI_Full_Project.zip fan-arena-mvp)
+          (cd build/fan-arena-mvp && zip -q -r ../../Fan_Arena_v1.1_Replacement_Files.zip frontend/app/page.tsx frontend/app/globals.css)
+          unzip -t Fan_Arena_v1.1_Immersive_UI_Full_Project.zip
+          unzip -t Fan_Arena_v1.1_Replacement_Files.zip
+
       - uses: actions/upload-artifact@v4
         with:
-          name: Fan-Arena-v1.0.4-Test-Build
-          path: Fan_Arena_v1.0.4_GitHub_Test_Build.zip
+          name: Fan-Arena-v1.1-Immersive-UI-and-Sound
+          path: |
+            Fan_Arena_v1.1_Immersive_UI_Full_Project.zip
+            Fan_Arena_v1.1_Replacement_Files.zip
           retention-days: 30
